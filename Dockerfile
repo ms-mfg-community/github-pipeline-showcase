@@ -5,7 +5,7 @@
 #   docker buildx imagetools inspect node:24-alpine
 # and copy the top-level "Digest:" into both FROM lines (keep the tag; it documents intent).
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS build
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS build
 WORKDIR /app
 
 # Dependencies first, so this layer is reused until the lockfile changes.
@@ -18,7 +18,7 @@ COPY src ./src
 RUN node node_modules/typescript/bin/tsc --noEmit false --outDir dist --rootDir src
 
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS runtime
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
