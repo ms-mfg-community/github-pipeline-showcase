@@ -5,7 +5,7 @@
 #   docker buildx imagetools inspect node:24-alpine
 # and copy the top-level "Digest:" into both FROM lines (keep the tag; it documents intent).
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS build
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 WORKDIR /app
 
 # Dependencies first, so this layer is reused until the lockfile changes.
@@ -18,7 +18,7 @@ COPY src ./src
 RUN node node_modules/typescript/bin/tsc --noEmit false --outDir dist --rootDir src
 
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS runtime
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
@@ -30,8 +30,10 @@ ENV APP_VERSION=$APP_VERSION \
     GIT_COMMIT=$GIT_COMMIT
 
 # Production dependencies only. package.json stays because "type": "module" lives there.
+# npm goes once it has installed them: the service never runs it, and the image scan reports the packages it bundles.
 COPY package.json package-lock.json ./
-RUN NODE_OPTIONS="--no-network-family-autoselection" npm ci --omit=dev --ignore-scripts && npm cache clean --force
+RUN NODE_OPTIONS="--no-network-family-autoselection" npm ci --omit=dev --ignore-scripts && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 COPY --from=build /app/dist ./dist
 COPY public ./public

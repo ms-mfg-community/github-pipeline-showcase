@@ -18,7 +18,7 @@ const seenRed = new Set();
 function run(label) {
     const result = spawnSync(process.execPath, [
         join(root, "node_modules/vitest/vitest.mjs"), "run", "--root", root,
-        "--pool=forks", "--maxWorkers=1", "--minWorkers=1", "--reporter=json",
+        "--pool=forks", "--maxWorkers=1", "--reporter=json",
         "test/workflows.round3.qa.test.ts",
     ], {
         cwd: root, encoding: "utf8", timeout: 90_000, maxBuffer: 8 * 1024 * 1024,

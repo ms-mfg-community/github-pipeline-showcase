@@ -55,7 +55,7 @@ function mutate(edits) {
 function run(label) {
     const child = spawnSync(process.execPath, [
         join(root, "node_modules/vitest/vitest.mjs"), "run", "--root", root,
-        "--pool=forks", "--maxWorkers=1", "--minWorkers=1", "--reporter=json", file,
+        "--pool=forks", "--maxWorkers=1", "--reporter=json", file,
     ], {
         cwd: root, encoding: "utf8", timeout: 600_000, maxBuffer: 8 * 1024 * 1024,
         env: { ...process.env, WP1_SERVER_CONNECTION_ARTIFACT_ROOT: scratch },

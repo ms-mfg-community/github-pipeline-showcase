@@ -36,7 +36,7 @@ function change(path, from, to) {
 function run(file, artifacts = scratch) {
     const proc = spawnSync(process.execPath, [
         join(root, "node_modules/vitest/vitest.mjs"), "run", "--root", root,
-        "--pool=forks", "--maxWorkers=1", "--minWorkers=1", "--reporter=json", file,
+        "--pool=forks", "--maxWorkers=1", "--reporter=json", file,
     ], {
         cwd: root, encoding: "utf8", timeout: 120_000, maxBuffer: 16 * 1024 * 1024,
         env: { ...process.env, WP2_QA_ARTIFACT_ROOT: artifacts, WP1_QA_ARTIFACT_ROOT: artifacts },

@@ -104,7 +104,7 @@ function restore() {
 function run(label) {
     const result = spawnSync(process.execPath, [
         join(root, "node_modules/vitest/vitest.mjs"), "run", "--root", root,
-        "--pool=forks", "--maxWorkers=1", "--minWorkers=1", "--reporter=json", testFile,
+        "--pool=forks", "--maxWorkers=1", "--reporter=json", testFile,
     ], {
         cwd: root, encoding: "utf8", timeout: 90_000, maxBuffer: 8 * 1024 * 1024,
         env: { ...process.env, WP1_STARTUP_QA_ARTIFACT_ROOT: scratch },
