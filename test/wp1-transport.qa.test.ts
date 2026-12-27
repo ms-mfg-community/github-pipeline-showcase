@@ -38,7 +38,7 @@ beforeAll(async () => {
         const nested = spawn(process.execPath, [
             join(repository, "node_modules/vitest/vitest.mjs"),
             "run", "--root", artifactRoot, "--reporter=json",
-            "--pool=forks", "--maxWorkers=1", "--minWorkers=1",
+            "--pool=forks", "--maxWorkers=1",
             ...SUITES.map(([, file]) => file),
         ], {
             cwd: artifactRoot,

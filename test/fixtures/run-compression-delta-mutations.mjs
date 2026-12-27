@@ -20,7 +20,7 @@ const seenRed = new Set();
 function run(pattern = selection, expectedCount = 37) {
     const result = spawnSync(process.execPath, [
         vitest, "run", "--root", scratch, "--reporter=json",
-        "--pool=threads", "--maxWorkers=1", "--minWorkers=1", ...tests, "-t", pattern,
+        "--pool=threads", "--maxWorkers=1", ...tests, "-t", pattern,
     ], { cwd: scratch, encoding: "utf8", timeout: 120_000, maxBuffer: 16 * 1024 * 1024 });
     if (result.error) throw result.error;
     let report;

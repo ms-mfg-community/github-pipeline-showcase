@@ -34,7 +34,7 @@ beforeAll(async () => {
     nested = await new Promise<Run>((resolve) => {
         const child = spawn(process.execPath, [
             join(repository, "node_modules/vitest/vitest.mjs"), "run", "--root", artifactRoot,
-            "--pool=forks", "--maxWorkers=1", "--minWorkers=1", "--reporter=json", "test/server.qa.test.ts",
+            "--pool=forks", "--maxWorkers=1", "--reporter=json", "test/server.qa.test.ts",
         ], {
             cwd: artifactRoot,
             env: {
