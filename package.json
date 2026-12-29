@@ -28,13 +28,13 @@
     "@eslint/js": "9.39.5",
     "@types/express": "5.0.6",
     "@types/morgan": "1.9.10",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "@types/supertest": "7.2.1",
     "eslint": "9.39.5",
-    "globals": "17.14.0",
+    "globals": "17.15.1",
     "supertest": "7.3.2",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "4.1.12"
   }
 }
